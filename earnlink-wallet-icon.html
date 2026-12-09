@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b0c">
+<title>EARNLINK Wallet</title>
+<style>
+:root{color-scheme:dark;--bg:#090b0c;--panel:#090b0c;--border:#303238;--text:#f5f5f7;--muted:#a6abb6;--gold:#927500;--gold-light:#d5b52d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+header{height:96px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #292b30}
+.brand{font-size:clamp(23px,3vw,31px);font-weight:800;letter-spacing:-1.2px}.brand span{color:#d6b500}
+.wallet-link{display:flex;align-items:center;justify-content:center;width:82px;height:60px;border-bottom:3px solid #a88a08;color:#e0bf38}
+.wallet-link svg{width:31px;height:31px;display:block}
+main{width:min(100% - 58px,920px);margin:45px auto 52px}
+.balances{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{border:1px solid var(--border);border-radius:25px;background:var(--panel);padding:38px 34px}
+.balance-card{min-height:232px}
+.balance-card.total{grid-column:1/-1;min-height:232px}
+.label{margin:0 0 32px;color:#c1c5cf;font-size:clamp(14px,2vw,20px);font-weight:700;letter-spacing:1.8px}
+.amount{margin:0;font-size:clamp(27px,4vw,40px);line-height:1.12;font-weight:750;letter-spacing:-1px}
+.withdrawal{margin-top:45px;padding:40px 34px 32px}
+h1{margin:0 0 45px;font-size:clamp(25px,4vw,40px);letter-spacing:-.8px}
+.field{margin-bottom:37px}
+input{display:block;width:100%;height:106px;border:1px solid #393b42;border-radius:22px;background:#090b0c;color:var(--text);padding:0 30px;font:inherit;font-size:clamp(17px,2.6vw,29px);outline:none}
+input::placeholder{color:#a6abb6;opacity:1}
+input:focus{border-color:#9d8111;box-shadow:0 0 0 3px #9d81111f}
+button{display:block;width:100%;min-height:106px;padding:18px 24px;border:0;border-radius:22px;background:var(--gold);color:#fff;font-size:clamp(17px,2.6vw,28px);font-weight:700;cursor:pointer}
+button:hover{background:#a08300}
+.note{margin:38px 0 0;color:var(--muted);font-size:clamp(15px,2.3vw,25px);line-height:1.55}
+.notice{display:none;margin-top:18px;padding:12px 14px;border:1px solid #64551b;border-radius:10px;color:#f0d77a;line-height:1.5;font-size:15px}
+@media(min-width:700px){
+  main{width:min(100% - 64px,920px)}
+  .balance-card{min-height:175px}
+  .balance-card.total{min-height:175px}
+  .card{padding:28px}
+  .withdrawal{padding:32px 28px}
+  h1{margin-bottom:30px}
+  input{height:68px;border-radius:15px}
+  .field{margin-bottom:18px}
+  button{min-height:68px;border-radius:15px}
+  .note{margin-top:22px}
+}
+@media(max-width:420px){
+ header{height:82px;padding:0 22px}
+ main{width:calc(100% - 36px);margin-top:30px}
+ .balances{gap:14px}
+ .card{padding:25px 22px;border-radius:22px}
+ .balance-card{min-height:190px}
+ .balance-card.total{min-height:190px}
+ .label{margin-bottom:28px;font-size:14px;letter-spacing:1.3px}
+ .amount{font-size:clamp(24px,6.2vw,32px)}
+ .withdrawal{margin-top:38px;padding:32px 22px 25px}
+ h1{font-size:28px;margin-bottom:42px}
+ .field{margin-bottom:36px}
+ input{height:88px;padding:0 25px;font-size:21px;border-radius:20px}
+ button{min-height:90px;font-size:21px;border-radius:20px}
+ .note{font-size:19px;margin-top:36px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">EARN<span>LINK</span></div>
+  <a class="wallet-link" href="#" aria-label="Wallet" title="Wallet">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M5 8.5 23.5 5.5c1.7-.3 3 1 3 2.6v3.1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5.5 8.5h19.8c1.7 0 2.7 1.1 2.7 2.7v14c0 1.5-1.2 2.7-2.7 2.7H5.5c-1.7 0-3-1.3-3-3V11.5c0-1.7 1.3-3 3-3Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M21 16h8v7h-8a3.5 3.5 0 0 1 0-7Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+      <circle cx="22" cy="19.5" r="1.1" fill="currentColor"/>
+    </svg>
+  </a>
+</header>
+<main>
+  <section class="balances" aria-label="Wallet balances">
+    <article class="card balance-card">
+      <p class="label">AVAILABLE</p><p class="amount">KSh 0.00</p>
+    </article>
+    <article class="card balance-card">
+      <p class="label">PENDING</p><p class="amount">KSh 0.00</p>
+    </article>
+    <article class="card balance-card total">
+      <p class="label">TOTAL EARNED</p><p class="amount">KSh 0.00</p>
+    </article>
+  </section>
+  <section class="card withdrawal">
+    <h1>M-PESA withdrawal</h1>
+    <form id="withdrawal-form">
+      <div class="field">
+        <input id="mpesa-number" name="mpesa-number" type="tel" inputmode="tel" autocomplete="tel" placeholder="M-PESA number" aria-label="M-PESA number" required>
+      </div>
+      <div class="field">
+        <input id="amount" name="amount" type="number" inputmode="decimal" min="1" step="1" placeholder="Amount (KSh)" aria-label="Amount in Kenyan shillings" required>
+      </div>
+      <button type="submit">Request withdrawal</button>
+      <p class="note">Withdrawal processing will be connected to the backend later.</p>
+      <div class="notice" id="notice" role="status"></div>
+    </form>
+  </section>
+</main>
+<script>
+document.getElementById('withdrawal-form').addEventListener('submit',function(event){
+  event.preventDefault();
+  const phone=document.getElementById('mpesa-number').value.trim();
+  const amount=Number(document.getElementById('amount').value);
+  const notice=document.getElementById('notice');
+  notice.textContent=(!phone||!Number.isFinite(amount)||amount<1)
+    ?'Enter a valid M-PESA number and an amount of at least KSh 1.'
+    :'Demo only: this page is not connected to a payment backend. No money has been sent.';
+  notice.style.display='block';
+});
+</script>
+</body>
+</html>
